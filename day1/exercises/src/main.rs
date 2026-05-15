@@ -23,7 +23,12 @@ fn fizzbuzz() {
     // 힌트: match (n % 3, n % 5) { ... } 형태를 사용해보세요
     for n in 1..=30 {
         // TODO: match 표현식으로 구현
-        todo!()
+        match (n%3, n%5) {
+            (0, 0) => println!("FizzBuzz"),
+            (0, _)=> println!("Fizz"),
+            (_, 0) => println!("Buzz"),
+            _ => (),
+        }
     }
 }
 
@@ -31,15 +36,27 @@ fn fibonacci(n: u32) -> u64 {
     // TODO: n번째 피보나치 수를 반환
     // fibonacci(0) = 0, fibonacci(1) = 1, fibonacci(2) = 1, fibonacci(3) = 2 ...
     // 재귀 금지! 반복문 사용
-    todo!()
+    if n <= 0 { return 0}
+    if n == 1 { return 1}
+
+    let mut a = 0;
+    let mut b = 1;
+
+    for _ in 2..=n {
+        let c = a + b;
+        a = b;
+        b = c;
+    }
+
+    return b;
 }
 
 fn celsius_to_fahrenheit(c: f64) -> f64 {
     // TODO: 섭씨 → 화씨 변환 공식: F = C * 9/5 + 32
-    todo!()
+    c * 9.0 / 5.0 + 32.0
 }
 
 fn fahrenheit_to_celsius(f: f64) -> f64 {
     // TODO: 화씨 → 섭씨 변환 공식: C = (F - 32) * 5/9
-    todo!()
+    (f - 32.0) * 5.0/9.0
 }
