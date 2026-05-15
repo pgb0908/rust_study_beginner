@@ -1,0 +1,15 @@
+# Rust build artifacts
+target/
+**/.cargo/
+
+# Cargo lock files for libraries (exercises/solutions are binaries, keep lock files)
+# Cargo.lock  # keep for reproducible builds
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
